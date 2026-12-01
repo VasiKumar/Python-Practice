@@ -4,6 +4,9 @@ class Account:
         #making password private
         self.__password=password
 
+    def reset_pass(self):
+        print(self.__password)
 a=Account(12345,"PlayGames123")
 print(a.number)
-print(a.password)
+a.reset_pass()
+
