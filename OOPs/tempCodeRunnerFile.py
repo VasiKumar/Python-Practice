@@ -1,0 +1,1 @@
+((self.phy + self.chem + self.math) /3
