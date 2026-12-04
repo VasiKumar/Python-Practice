@@ -1,0 +1,66 @@
+# Python Getter and Setter
+
+Getter and Setter provide controlled access to object attributes.
+
+## Traditional Getter/Setter
+
+class Student:
+    def __init__(self, marks):
+        self.__marks = marks
+
+    def get_marks(self):
+        return self.__marks
+
+    def set_marks(self, value):
+        self.__marks = value
+
+## Pythonic Way using @property
+
+class Student:
+    def __init__(self, marks):
+        self.__marks = marks
+
+    @property
+    def marks(self):
+        return self.__marks
+
+    @marks.setter
+    def marks(self, value):
+        self.__marks = value
+
+s = Student(85)
+
+print(s.marks)  # Calls getter
+s.marks = 95    # Calls setter
+
+## Important Notes
+
+1. Property name and getter name must be the same.
+
+   @property
+   def marks(self):
+       ...
+
+2. Setter must use the same property name.
+
+   @marks.setter
+   def marks(self, value):
+       ...
+
+3. Internal variable name can be different.
+
+   self.__marks
+   self.__abc
+   self._data
+
+   All are valid.
+
+4. Accessing:
+
+   s.marks      -> getter
+   s.marks = 90 -> setter
+
+5. Main purpose:
+   - Validation
+   - Data hiding
+   - Controlled access to attributes
